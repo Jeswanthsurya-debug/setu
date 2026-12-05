@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setu: messy input in, safe actions out</title>
+<meta name="description" content="Setu turns voice, photos, news, weather and medical history into verified, prioritized actions in English, Tamil and Hindi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b3a2d'/%3E%3Cpath d='M4 20h24M6 20q10-14 20 0' stroke='%23e2c48c' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#input">Skip to input</a>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span>Setu</span></div>
+  <time id="clock" class="clock"></time>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">English</button>
+    <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+    <button data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="pitch">
+      <h1 data-i18n="title">Messy in. Safe actions out.</h1>
+      <p data-i18n="sub">Drop in anything: a voice note, a flood photo, a forwarded rumour, a pile of medical history. Setu sorts fact from guess and tells you who to call and what to do first.</p>
+      <div id="hist" class="hist" hidden><h3 data-i18n="hist">Recent plans on this device</h3><div id="histList" class="chips"></div><button type="button" id="clearHist" class="ghost" data-i18n="clear">Clear</button></div>
+      <p class="sos"><span data-i18n="sos">In danger right now?</span> <a href="tel:112">112</a> <a href="tel:108">108</a></p>
+    </div>
+    <form class="card" id="input" novalidate>
+      <label for="text" data-i18n="label">What is happening?</label>
+      <textarea id="text" rows="6" maxlength="6000" data-i18n-ph="ph"></textarea>
+      <div class="row">
+        <button type="button" id="mic" class="ghost" aria-pressed="false" data-i18n="mic">Speak</button>
+        <label class="ghost filebtn" for="photo" data-i18n="photo">Add photo</label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" class="sr">
+        <span id="photoName" class="muted" aria-live="polite"></span>
+        <button type="button" id="loc" class="ghost" data-i18n="loc">Add my location</button>
+        <button type="button" id="demo" class="ghost" data-i18n="demo">Run live demo</button>
+      </div>
+      <div class="chips" role="group" aria-label="Examples" id="samples"></div>
+      <button type="submit" id="go" class="primary" data-i18n="go">Build my action plan</button>
+    </form>
+  </div>
+</section>
+
+<section class="results" id="results" aria-live="polite" aria-busy="false" hidden>
+  <div id="banner" class="banner"></div>
+  <div class="meta"><span id="planMeta" class="muted"></span><label class="muted" for="prog"><span data-i18n="progress">Done</span> <span id="progTxt"></span></label><progress id="prog" value="0" max="1"></progress></div>
+  <div class="grid">
+    <article class="panel"><h2 data-i18n="h_actions">Do this, in order</h2><ol id="actions" class="actions"></ol></article>
+    <article class="panel"><h2 data-i18n="h_facts">Evidence check</h2><ul id="facts" class="facts"></ul><ul id="warnings" class="warns"></ul></article>
+    <article class="panel wide"><h2 data-i18n="h_handoff">Message to hand over</h2><p class="muted" id="handTo"></p><pre id="handMsg"></pre>
+      <div class="row"><button class="ghost" id="share" data-i18n="share">Send on WhatsApp</button><button class="ghost" id="print" data-i18n="print">Print or save PDF</button><button class="ghost" id="copy" data-i18n="copy">Copy message</button><span id="emerg" class="emerg"></span></div></article>
+  </div>
+  <p class="muted fine" data-i18n="disc">Setu supports decisions and never replaces doctors or emergency services.</p>
+</section>
+</main>
+
+<button id="botBtn" class="bot-btn" aria-expanded="false" aria-controls="bot" data-i18n="bot">Ask Setu guide</button>
+<aside id="bot" class="bot" role="dialog" aria-label="Setu guide" hidden>
+  <div id="log" class="log" role="log" aria-live="polite"></div>
+  <form id="chatForm" class="chat-form"><label class="sr" for="chatIn" data-i18n="chatLabel">Your question</label>
+    <input id="chatIn" maxlength="500" autocomplete="off" data-i18n-ph="chatPh"><button class="primary" data-i18n="send">Send</button></form>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n2.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
